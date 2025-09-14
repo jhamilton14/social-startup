@@ -1,25 +1,27 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import { getEntry } from 'astro:content';
+
+const company = await getEntry('companies', 'vercel');
+const { Content } = await company.render();
+const { name, founded, founders, industry, revenue, valuation } = company.data;
 ---
 
-<Layout>
-	<h1>Vercel</h1>
+<Layout 
+	title={`${name} - Social Startup`}
+	description={`Learn about ${name}, founded in ${founded} by ${founders.join(', ')}. Analysis of what makes this ${industry} company interesting.`}
+>
+	<h1>{name}</h1>
 	
-	<p><strong>Founded:</strong> 2015</p>
-	<p><strong>Founders:</strong> Guillermo Rauch</p>
-	<p><strong>Industry:</strong> Web Infrastructure</p>
+	<p><strong>Founded:</strong> {founded}</p>
+	<p><strong>Founders:</strong> {founders.join(', ')}</p>
+	<p><strong>Industry:</strong> {industry}</p>
+	<p><strong>Revenue:</strong> {revenue}</p>
+	<p><strong>Valuation:</strong> {valuation}</p>
 	
 	<hr>
 	
-	<h2>What makes them interesting</h2>
-	
-	<p>Deploy with git push. Made the web faster for everyone, not just the companies that can afford CDN engineers.</p>
-	
-	<p>Vercel (formerly Zeit) democratized web performance. They took enterprise-level deployment and CDN infrastructure and made it accessible to any developer with a GitHub repository.</p>
-	
-	<p>Their focus on the developer experience - instant deploys, automatic HTTPS, global edge network - set a new standard for what web deployment should feel like.</p>
-	
-	<p>They've built the infrastructure that powers much of the modern web, while making it simple enough that a solo developer can compete with large engineering teams on performance.</p>
+	<Content />
 	
 	<hr>
 	

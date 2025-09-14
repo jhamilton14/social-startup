@@ -1,25 +1,27 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import { getEntry } from 'astro:content';
+
+const company = await getEntry('companies', 'linear');
+const { Content } = await company.render();
+const { name, founded, founders, industry, revenue, valuation } = company.data;
 ---
 
-<Layout>
-	<h1>Linear</h1>
+<Layout 
+	title={`${name} - Social Startup`}
+	description={`Learn about ${name}, founded in ${founded} by ${founders.join(', ')}. Analysis of what makes this ${industry} company interesting.`}
+>
+	<h1>{name}</h1>
 	
-	<p><strong>Founded:</strong> 2019</p>
-	<p><strong>Founders:</strong> Karri Saarinen, Tuomas Artman</p>
-	<p><strong>Industry:</strong> Developer Tools</p>
+	<p><strong>Founded:</strong> {founded}</p>
+	<p><strong>Founders:</strong> {founders.join(', ')}</p>
+	<p><strong>Industry:</strong> {industry}</p>
+	<p><strong>Revenue:</strong> {revenue}</p>
+	<p><strong>Valuation:</strong> {valuation}</p>
 	
 	<hr>
 	
-	<h2>What makes them interesting</h2>
-	
-	<p>Issue tracking that doesn't make you want to quit software engineering. Clean, fast, purposeful.</p>
-	
-	<p>Linear took the frustrating experience of using Jira and completely reimagined it. Instead of a slow, cluttered interface designed by committee, they built something that feels native and responsive.</p>
-	
-	<p>The team brought design thinking to developer tools. Every interaction is considered, every feature has a clear purpose. It's proof that enterprise software doesn't have to be painful to use.</p>
-	
-	<p>They've shown that even in established categories, there's room for products that simply work better.</p>
+	<Content />
 	
 	<hr>
 	

@@ -1,23 +1,27 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import { getEntry } from 'astro:content';
+
+const company = await getEntry('companies', 'stripe');
+const { Content } = await company.render();
+const { name, founded, founders, industry, revenue, valuation } = company.data;
 ---
 
-<Layout>
-	<h1>Stripe</h1>
+<Layout 
+	title={`${name} - Social Startup`}
+	description={`Learn about ${name}, founded in ${founded} by ${founders.join(', ')}. Analysis of what makes this ${industry} company interesting.`}
+>
+	<h1>{name}</h1>
 	
-	<p><strong>Founded:</strong> 2010</p>
-	<p><strong>Founders:</strong> Patrick Collison, John Collison</p>
-	<p><strong>Industry:</strong> Payments</p>
+	<p><strong>Founded:</strong> {founded}</p>
+	<p><strong>Founders:</strong> {founders.join(', ')}</p>
+	<p><strong>Industry:</strong> {industry}</p>
+	<p><strong>Revenue:</strong> {revenue}</p>
+	<p><strong>Valuation:</strong> {valuation}</p>
 	
 	<hr>
 	
-	<h2>What makes them interesting</h2>
-	
-	<p>Stripe made internet payments simple for developers. Before Stripe, integrating payment processing was a nightmare of compliance requirements, complex APIs, and unreliable systems. They turned it into seven lines of code.</p>
-	
-	<p>The Collison brothers understood that developer experience was the key to winning in payments infrastructure. They built beautiful documentation, simple APIs, and handled all the complexity behind the scenes.</p>
-	
-	<p>Still the gold standard for payment infrastructure. Their success enabled the entire modern internet economy - from SaaS subscriptions to marketplace businesses.</p>
+	<Content />
 	
 	<hr>
 	

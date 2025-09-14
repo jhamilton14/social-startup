@@ -1,23 +1,27 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import { getEntry } from 'astro:content';
+
+const company = await getEntry('companies', 'anthropic');
+const { Content } = await company.render();
+const { name, founded, founders, industry, revenue, valuation } = company.data;
 ---
 
-<Layout>
-	<h1>Anthropic</h1>
+<Layout 
+	title={`${name} - Social Startup`}
+	description={`Learn about ${name}, founded in ${founded} by ${founders.join(', ')}. Analysis of what makes this ${industry} company interesting.`}
+>
+	<h1>{name}</h1>
 	
-	<p><strong>Founded:</strong> 2021</p>
-	<p><strong>Founders:</strong> Dario Amodei, Daniela Amodei</p>
-	<p><strong>Industry:</strong> AI Safety</p>
+	<p><strong>Founded:</strong> {founded}</p>
+	<p><strong>Founders:</strong> {founders.join(', ')}</p>
+	<p><strong>Industry:</strong> {industry}</p>
+	<p><strong>Revenue:</strong> {revenue}</p>
+	<p><strong>Valuation:</strong> {valuation}</p>
 	
 	<hr>
 	
-	<h2>What makes them interesting</h2>
-	
-	<p>Anthropic is building AI systems that are safe, beneficial, and understandable. Their Constitutional AI approach is particularly compelling - instead of just training models to be helpful, they're training them to follow a set of principles and to be honest about their limitations.</p>
-	
-	<p>The company was founded by former OpenAI researchers who left to focus specifically on AI safety. They've raised significant funding while maintaining a clear focus on responsible AI development.</p>
-	
-	<p>Their Claude AI assistant demonstrates thoughtful approaches to AI alignment - it's helpful but also transparent about what it doesn't know and careful about potentially harmful requests.</p>
+	<Content />
 	
 	<hr>
 	

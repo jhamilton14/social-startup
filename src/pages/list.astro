@@ -2,7 +2,11 @@
 import Layout from '../layouts/Layout.astro';
 ---
 
-<Layout>
+<Layout 
+	title="Startup List - Social Startup Directory"
+	description="Browse a curated table of interesting startups including Anthropic, Stripe, Linear, Figma, and Vercel. View founders, industries, revenue, and valuations."
+	keywords="startup list, company directory, startup founders, tech companies, venture capital, business valuations"
+>
 	<h1>The List</h1>
 	
 	<table border="1" cellpadding="8" cellspacing="0">
@@ -10,31 +14,49 @@ import Layout from '../layouts/Layout.astro';
 			<th>Company</th>
 			<th>Founder(s)</th>
 			<th>Industry</th>
+			<th>Founded</th>
+			<th>Revenue</th>
+			<th>Valuation</th>
 		</tr>
 		<tr>
 			<td><a href="/companies/anthropic">Anthropic</a></td>
 			<td>Dario Amodei, Daniela Amodei</td>
 			<td>AI Safety</td>
+			<td>2021</td>
+			<td>~$200M ARR</td>
+			<td>$18.4B</td>
 		</tr>
 		<tr>
 			<td><a href="/companies/stripe">Stripe</a></td>
 			<td>Patrick Collison, John Collison</td>
 			<td>Payments</td>
+			<td>2010</td>
+			<td>$14B+</td>
+			<td>$95B</td>
 		</tr>
 		<tr>
 			<td><a href="/companies/linear">Linear</a></td>
 			<td>Karri Saarinen, Tuomas Artman</td>
 			<td>Developer Tools</td>
+			<td>2019</td>
+			<td>~$10M ARR</td>
+			<td>$278M</td>
 		</tr>
 		<tr>
 			<td><a href="/companies/figma">Figma</a></td>
 			<td>Dylan Field, Evan Wallace</td>
 			<td>Design Tools</td>
+			<td>2012</td>
+			<td>$600M+</td>
+			<td>$20B (acquired)</td>
 		</tr>
 		<tr>
 			<td><a href="/companies/vercel">Vercel</a></td>
 			<td>Guillermo Rauch</td>
 			<td>Web Infrastructure</td>
+			<td>2015</td>
+			<td>~$100M ARR</td>
+			<td>$2.5B</td>
 		</tr>
 	</table>
 	
@@ -43,4 +65,74 @@ import Layout from '../layouts/Layout.astro';
 	<p><small>Last updated: December 2024</small></p>
 	
 	<p><a href="/">Back to home</a></p>
+	
+	<script type="application/ld+json">
+	{
+		"@context": "https://schema.org",
+		"@type": "ItemList",
+		"name": "Social Startup Directory",
+		"description": "A handpicked collection of interesting startups and companies",
+		"itemListElement": [
+			{
+				"@type": "Organization",
+				"position": 1,
+				"name": "Anthropic",
+				"description": "AI Safety company building safe, beneficial, and understandable AI systems",
+				"foundingDate": "2021",
+				"founder": [
+					{"@type": "Person", "name": "Dario Amodei"},
+					{"@type": "Person", "name": "Daniela Amodei"}
+				],
+				"url": "/companies/anthropic"
+			},
+			{
+				"@type": "Organization",
+				"position": 2,
+				"name": "Stripe",
+				"description": "Payment processing platform for internet businesses",
+				"foundingDate": "2010",
+				"founder": [
+					{"@type": "Person", "name": "Patrick Collison"},
+					{"@type": "Person", "name": "John Collison"}
+				],
+				"url": "/companies/stripe"
+			},
+			{
+				"@type": "Organization",
+				"position": 3,
+				"name": "Linear",
+				"description": "Issue tracking and project management for software teams",
+				"foundingDate": "2019",
+				"founder": [
+					{"@type": "Person", "name": "Karri Saarinen"},
+					{"@type": "Person", "name": "Tuomas Artman"}
+				],
+				"url": "/companies/linear"
+			},
+			{
+				"@type": "Organization",
+				"position": 4,
+				"name": "Figma",
+				"description": "Collaborative design platform for interface design",
+				"foundingDate": "2012",
+				"founder": [
+					{"@type": "Person", "name": "Dylan Field"},
+					{"@type": "Person", "name": "Evan Wallace"}
+				],
+				"url": "/companies/figma"
+			},
+			{
+				"@type": "Organization",
+				"position": 5,
+				"name": "Vercel",
+				"description": "Web development platform with deployment and hosting infrastructure",
+				"foundingDate": "2015",
+				"founder": [
+					{"@type": "Person", "name": "Guillermo Rauch"}
+				],
+				"url": "/companies/vercel"
+			}
+		]
+	}
+	</script>
 </Layout>

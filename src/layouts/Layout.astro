@@ -1,11 +1,56 @@
+---
+export interface Props {
+	title?: string;
+	description?: string;
+	keywords?: string;
+	ogTitle?: string;
+	ogDescription?: string;
+}
+
+const {
+	title = "Social Startup - A handpicked list of interesting companies",
+	description = "A simple collection of startups and companies I find genuinely interesting. Discover innovative businesses across AI, payments, developer tools, and more.",
+	keywords = "startups, companies, entrepreneurship, venture capital, tech companies, innovation, business directory",
+	ogTitle = title,
+	ogDescription = description
+} = Astro.props;
+
+const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+---
+
 <!doctype html>
 <html lang="en">
 	<head>
 		<meta charset="UTF-8" />
-		<meta name="viewport" content="width=device-width" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<meta name="generator" content={Astro.generator} />
-		<title>Curated Startups</title>
+		
+		<!-- Primary Meta Tags -->
+		<title>{title}</title>
+		<meta name="title" content={title} />
+		<meta name="description" content={description} />
+		<meta name="keywords" content={keywords} />
+		<link rel="canonical" href={canonicalURL} />
+		
+		<!-- Open Graph / Facebook -->
+		<meta property="og:type" content="website" />
+		<meta property="og:url" content={canonicalURL} />
+		<meta property="og:title" content={ogTitle} />
+		<meta property="og:description" content={ogDescription} />
+		<meta property="og:site_name" content="Social Startup" />
+		
+		<!-- Twitter -->
+		<meta property="twitter:card" content="summary" />
+		<meta property="twitter:url" content={canonicalURL} />
+		<meta property="twitter:title" content={ogTitle} />
+		<meta property="twitter:description" content={ogDescription} />
+		
+		<!-- Additional SEO -->
+		<meta name="robots" content="index, follow" />
+		<meta name="author" content="Social Startup" />
+		<meta name="language" content="English" />
+		<meta name="revisit-after" content="7 days" />
 	</head>
 	<body>
 		<slot />
